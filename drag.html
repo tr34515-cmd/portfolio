@@ -1,0 +1,1066 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Faculty of Political Science">
+  <title>Portfolio Faculty of Political Science</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --wine: #64152b;
+      --wine-dark: #3d0b1a;
+      --wine-light: #8d2944;
+      --gold: #f5c84c;
+      --gold-soft: #fff3c8;
+      --ink: #241b20;
+      --muted: #746970;
+      --paper: #fffdf9;
+      --white: #fff;
+      --line: #eee5e2;
+      --shadow: 0 18px 45px rgba(61, 11, 26, .10);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      font-family: "Prompt", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* เมนูนำทาง */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,253,249,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(100,21,43,.08);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--wine);
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: var(--wine-dark);
+      background: var(--gold);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .94rem;
+      color: #51434a;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--wine);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: var(--gold-soft);
+      color: var(--wine);
+      width: 43px;
+      height: 43px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+
+    /* หน้าแรก */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 82% 22%, rgba(245,200,76,.22), transparent 26%),
+        linear-gradient(125deg, var(--wine-dark), var(--wine) 62%, #79213c);
+      padding: 92px 0 100px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      width: 430px;
+      height: 430px;
+      right: -130px;
+      top: -210px;
+    }
+
+    .hero::after {
+      width: 560px;
+      height: 560px;
+      right: -195px;
+      top: -275px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: .9rem;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 4.5rem);
+      line-height: 1.18;
+      letter-spacing: -.8px;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 630px;
+      color: rgba(255,255,255,.82);
+      font-size: 1.08rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0,0,0,.13);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--wine-dark);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.48);
+      color: white;
+      background: rgba(255,255,255,.06);
+    }
+
+    /* ส่วนเนื้อหา */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 46px;
+    }
+
+    .section-kicker {
+      color: var(--wine-light);
+      font-size: .83rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      color: var(--wine-dark);
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      margin: 7px 0 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* แนะนำตัว */
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .profile-panel {
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background: linear-gradient(145deg, var(--gold-soft), #f9df91);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-panel::before,
+    .profile-panel::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(100,21,43,.13);
+      border-radius: 50%;
+      width: 260px;
+      height: 260px;
+    }
+
+    .profile-panel::after {
+      width: 330px;
+      height: 330px;
+    }
+
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--wine);
+      color: var(--gold);
+      font-size: 3.2rem;
+      font-weight: 700;
+      border: 9px solid rgba(255,255,255,.55);
+      box-shadow: var(--shadow);
+    }
+
+    .about-copy h3 {
+      font-size: 1.55rem;
+      color: var(--wine);
+      margin-bottom: 12px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .info-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .info-item {
+      padding: 12px 14px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .info-item strong {
+      color: var(--wine-dark);
+      font-size: .93rem;
+      font-weight: 600;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill {
+      background: var(--gold-soft);
+      color: var(--wine);
+      border-radius: 30px;
+      padding: 6px 13px;
+      font-size: .83rem;
+      font-weight: 600;
+    }
+
+    /* ผลงาน */
+    .projects-section {
+      background: #faf5f1;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(61,11,26,.045);
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-art {
+      min-height: 160px;
+      display: grid;
+      place-items: center;
+      color: var(--wine);
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--gold-soft), #f8e4aa);
+    }
+
+    .project-card:nth-child(2) .project-art {
+      background: linear-gradient(135deg, #f2d9df, #f7e9ec);
+    }
+
+    .project-card:nth-child(3) .project-art {
+      background: linear-gradient(135deg, #e9e3f3, #f7eef7);
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-body h3 {
+      color: var(--wine-dark);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: .91rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 19px;
+    }
+
+    .tag {
+      color: #6b3a49;
+      background: #f8eff1;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: .75rem;
+    }
+
+    .project-link {
+      color: var(--wine);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .project-link:hover {
+      color: #a12d4e;
+    }
+
+    /* กิจกรรม */
+    .activity-list {
+      max-width: 790px;
+      margin: auto;
+      position: relative;
+    }
+
+    .activity-list::before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: #ead9d0;
+    }
+
+    .activity {
+      position: relative;
+      padding: 0 0 30px 58px;
+    }
+
+    .activity:last-child {
+      padding-bottom: 0;
+    }
+
+    .activity-dot {
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      width: 22px;
+      height: 22px;
+      border: 5px solid var(--gold);
+      background: var(--wine);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px white;
+    }
+
+    .activity-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 23px;
+      box-shadow: 0 7px 22px rgba(61,11,26,.04);
+    }
+
+    .activity-card small {
+      color: var(--wine-light);
+      font-weight: 700;
+    }
+
+    .activity-card h3 {
+      color: var(--wine-dark);
+      font-size: 1.08rem;
+      margin: 3px 0 5px;
+    }
+
+    .activity-card p {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    /* ส่วนท้ายเว็บไซต์ */
+    footer {
+      background: var(--wine-dark);
+      color: white;
+      padding: 54px 0 22px;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: flex-start;
+      padding-bottom: 35px;
+    }
+
+    .footer-main h2 {
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin-bottom: 9px;
+    }
+
+    .footer-main p {
+      color: rgba(255,255,255,.72);
+      max-width: 440px;
+      font-size: .92rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-links a {
+      color: var(--gold-soft);
+      font-size: .92rem;
+    }
+
+    .contact-links a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.15);
+      padding-top: 18px;
+      text-align: center;
+      color: rgba(255,255,255,.55);
+      font-size: .8rem;
+    }
+
+    /* ปุ่มกลับขึ้นด้านบน */
+    .back-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 20;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--gold);
+      color: var(--wine-dark);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .back-top.show {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 17px;
+      }
+
+      .about-grid {
+        gap: 30px;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 30px, 520px);
+      }
+
+      .nav-inner {
+        height: 68px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 18px 25px 22px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 5px 0;
+      }
+
+      .hero {
+        padding: 72px 0 78px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-panel {
+        min-height: 260px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-main {
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .info-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .info-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- เมนูนำทาง -->
+  <header class="navbar">
+    <div class="container nav-inner">
+
+      <a class="brand" href="#home" aria-label="กลับไปหน้าแรก">
+        <span class="brand-mark">EP</span>
+        <span>Portfolio Faculty of Political Science</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="เปิดเมนูนำทาง" aria-expanded="false">☰</button>
+
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">หน้าแรก</a></li>
+          <li><a href="#about">แนะนำตัว</a></li>
+          <li><a href="#projects">ผลงาน</a></li>
+          <li><a href="#activities">กิจกรรม</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- หน้าแรก -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            STUDENT • TECHNOLOGY • CREATIVITY
+          </div>
+
+          <h1>Portfolio Faculty of Political Science</h1>
+
+          <p></p>
+
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#projects">
+              ดูผลงานของฉัน <span>↗</span>
+            </a>
+
+            <a class="btn btn-outline"
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer">
+              เปิด GitHub <span>⌘</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- แนะนำตัว -->
+    <section id="about">
+      <div class="container">
+
+        <div class="section-head">
+          <div class="section-kicker">ABOUT ME</div>
+          <h2>แนะนำตัว</h2>
+          <p>ทำความรู้จักกับตัวตน ความสนใจ และทักษะที่กำลังพัฒนา</p>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="profile-panel" aria-label="พื้นที่รูปโปรไฟล์ตัวอย่าง">
+            <div class="avatar">ME</div>
+          </div>
+
+          <div class="about-copy">
+            <h3>สวัสดีค่ะ 👋</h3>
+
+            <p>
+              ฉันชื่อ <strong>จิราภรณ์ กลิ่นหอม</strong>
+              เป็นนักเรียนที่สนใจด้านการเมืองการปกครองและการคิดวิเคราะห์สังคมไทย
+              ชอบติดตามประเด็นทางสังคม เรียนรู้มุมมองที่หลากหลาย
+              และแลกเปลี่ยนความคิดเห็นอย่างมีเหตุผล
+              โดยมีเป้าหมายศึกษาต่อด้านรัฐศาสตร์เพื่อนำความรู้ไปพัฒนาสังคมไทย
+            </p>
+
+            <div class="info-list">
+
+              <div class="info-item">
+                <small>ระดับการศึกษา</small>
+                <strong>ชั้นมัธยมศึกษาปีที่ 6</strong>
+              </div>
+
+              <div class="info-item">
+                <small>สถานศึกษา</small>
+                <strong>โรงเรียนธัญรัตน์</strong>
+              </div>
+
+              <div class="info-item">
+                <small>ความสนใจ</small>
+                <strong>การเมืองการปกครองและการคิดวิเคราะห์สังคมไทย</strong>
+              </div>
+
+              <div class="info-item">
+                <small>เป้าหมาย</small>
+                <strong>ศึกษาต่อด้านรัฐศาสตร์เพื่อพัฒนาสังคมไทย</strong>
+              </div>
+
+            </div>
+
+            <h4 style="color:var(--wine-dark);margin-bottom:10px;">
+              ทักษะที่สนใจ
+            </h4>
+
+            <div class="skills">
+              <span class="skill">Communication &amp; Argumentation</span>
+              <span class="skill">Research &amp; Data Literacy</span>
+              <span class="skill">Collaboration</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ผลงาน -->
+    <section class="projects-section" id="projects">
+      <div class="container">
+
+        <div class="section-head">
+          <div class="section-kicker">MY WORK</div>
+          <h2>ผลงานของฉัน</h2>
+          <p>ตัวอย่างโปรเจกต์ที่ได้ฝึกฝนทักษะการคิด การออกแบบ และการเขียนโปรแกรม</p>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="project-card">
+            <div class="project-art" aria-hidden="true">🏛️</div>
+
+            <div class="project-body">
+              <h3>คณะกรรมการสภานักเรียน</h3>
+
+              <p>
+                มีส่วนร่วมในการวางแผน ประสานงาน และดำเนินกิจกรรมของโรงเรียน
+                รับฟังความคิดเห็นของเพื่อนนักเรียน
+                และนำข้อเสนอไปพัฒนาส่วนรวม
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">ภาวะผู้นำ</span>
+                <span class="tag">การทำงานเป็นทีม</span>
+                <span class="tag">จิตสาธารณะ</span>
+              </div>
+
+              <a class="project-link" href="#contact">
+                สอบถามรายละเอียดผลงาน ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-art" aria-hidden="true">🌱</div>
+
+            <div class="project-body">
+              <h3>โครงการจิตอาสาพัฒนาโรงเรียน</h3>
+
+              <p>
+                เข้าร่วมกิจกรรมบำเพ็ญประโยชน์ ดูแลความสะอาด
+                และปรับปรุงพื้นที่ส่วนรวม เพื่อสร้างสภาพแวดล้อมที่ดี
+                และปลูกฝังความรับผิดชอบต่อสังคม
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">จิตอาสา</span>
+                <span class="tag">ความรับผิดชอบ</span>
+                <span class="tag">ชุมชน</span>
+              </div>
+
+              <a class="project-link" href="#contact">
+                สอบถามรายละเอียดผลงาน ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-art" aria-hidden="true">🗳️</div>
+
+            <div class="project-body">
+              <h3>กิจกรรมส่งเสริมประชาธิปไตย</h3>
+
+              <p>
+                ร่วมประชาสัมพันธ์และสนับสนุนกิจกรรมเลือกตั้งสภานักเรียน
+                ส่งเสริมการใช้สิทธิอย่างเหมาะสม การเคารพเสียงส่วนใหญ่
+                และการรับฟังเสียงส่วนน้อย
+              </p>
+
+              <div class="tag-row">
+                <span class="tag">ประชาธิปไตย</span>
+                <span class="tag">การสื่อสาร</span>
+                <span class="tag">การมีส่วนร่วม</span>
+              </div>
+
+              <a class="project-link" href="#contact">
+                สอบถามรายละเอียดผลงาน ↗
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- กิจกรรม -->
+    <section id="activities">
+      <div class="container">
+
+        <div class="section-head">
+          <div class="section-kicker">EXPERIENCE</div>
+          <h2>กิจกรรมและประสบการณ์</h2>
+          <p>ประสบการณ์การเรียนรู้ที่ช่วยพัฒนาทักษะและการทำงานร่วมกับผู้อื่น</p>
+        </div>
+
+        <div class="activity-list">
+
+          <article class="activity">
+            <span class="activity-dot"></span>
+
+            <div class="activity-card">
+              <small>ปีการศึกษา 2568</small>
+              <h3>เข้าร่วมกิจกรรมอบรมพื้นฐานการเขียนโปรแกรม</h3>
+              <p>
+                เรียนรู้แนวคิดการเขียนโปรแกรม การแก้ปัญหาอย่างเป็นขั้นตอน
+                และทดลองเขียนโค้ดเบื้องต้น
+              </p>
+            </div>
+          </article>
+
+          <article class="activity">
+            <span class="activity-dot"></span>
+
+            <div class="activity-card">
+              <small>ปีการศึกษา 2568</small>
+              <h3>ทำงานกลุ่มสร้างชิ้นงานดิจิทัล</h3>
+              <p>
+                ฝึกวางแผน แบ่งหน้าที่ ออกแบบชิ้นงาน
+                และนำเสนอผลงานร่วมกับเพื่อน
+              </p>
+            </div>
+          </article>
+
+          <article class="activity">
+            <span class="activity-dot"></span>
+
+            <div class="activity-card">
+              <small>ปีการศึกษา 2567</small>
+              <h3>เข้าร่วมกิจกรรมวันวิทยาศาสตร์</h3>
+              <p>
+                เรียนรู้การประยุกต์ใช้เทคโนโลยีและฝึกทักษะการสื่อสาร
+                ผ่านกิจกรรมของโรงเรียน
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ติดต่อ -->
+  <footer id="contact">
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div>
+          <h2>มาร่วมพูดคุยกัน</h2>
+          <p>
+            ขอบคุณที่เข้ามาเยี่ยมชม E-Portfolio นี้
+            สามารถติดตามผลงานหรือส่งข้อความผ่านช่องทางสาธารณะด้านล่างได้
+          </p>
+        </div>
+
+        <div class="contact-links">
+          <a href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            ⌘ GitHub: github.com/your-username
+          </a>
+
+          <a href="mailto:im.jirapron22@gmail.com">
+            ✉ Email: im.jirapron22@gmail.com
+          </a>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span>
+        Portfolio Faculty of Political Science
+        • สร้างด้วย HTML, CSS และ JavaScript
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ปุ่มกลับขึ้นด้านบน -->
+  <button class="back-top" id="backTop" aria-label="กลับขึ้นด้านบน">
+    ↑
+  </button>
+
+  <script>
+    // เมนูนำทางสำหรับหน้าจอมือถือ
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    // ปิดเมนูหลังเลือกหัวข้อ
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // ปุ่มกลับขึ้นด้านบน
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 450);
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    // แสดงปีปัจจุบันในส่วนท้ายเว็บไซต์
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // ไฮไลต์เมนูตามส่วนที่กำลังอ่าน
+    const sections = document.querySelectorAll("main section[id]");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.querySelectorAll("a").forEach(link => {
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === "#" + entry.target.id
+            );
+          });
+        }
+      });
+    }, {
+      rootMargin: "-35% 0px -55% 0px"
+    });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
